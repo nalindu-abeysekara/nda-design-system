@@ -7,6 +7,11 @@ const preview: Preview = {
     controls: { matchers: { color: /(background|color)$/i, date: /Date$/i } },
     layout: "centered",
     backgrounds: { disable: true },
+    options: {
+      storySort: {
+        order: ["Foundations", "UI"],
+      },
+    },
   },
   globalTypes: {
     theme: {
