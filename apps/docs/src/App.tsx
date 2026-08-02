@@ -1,47 +1,75 @@
-import { Badge, Button, Card, TextField, useTheme } from "@nda/react";
-import { semantic } from "@nda/tokens";
+import {
+  Badge,
+  Button,
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+  Input,
+  Label,
+  useTheme,
+} from "@nda/react";
 
 const colorSwatches = [
-  ["Canvas", "color.bg.canvas"],
-  ["Surface", "color.bg.surface"],
-  ["Primary", "color.action.primary"],
-  ["Accent", "color.accent.warm"],
-  ["Danger", "color.status.danger"],
-  ["Info", "color.status.info"],
+  ["Background", "--background"],
+  ["Foreground", "--foreground"],
+  ["Primary", "--primary"],
+  ["Secondary", "--secondary"],
+  ["Muted", "--muted"],
+  ["Destructive", "--destructive"],
 ] as const;
 
 export function App() {
   const { theme, toggleTheme } = useTheme();
-  const palette = semantic[theme];
 
   return (
-    <div className="docs">
-      <header className="docs-hero">
-        <div className="docs-hero__veil" aria-hidden="true" />
-        <nav className="docs-nav">
-          <span className="docs-nav__brand">NDA</span>
-          <div className="docs-nav__actions">
-            <a href="#foundations">Foundations</a>
-            <a href="#components">Components</a>
+    <div className="docs min-h-screen bg-background text-foreground">
+      <header className="docs-hero relative flex min-h-screen flex-col overflow-hidden">
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(120% 80% at 10% 0%, color-mix(in oklch, var(--primary) 22%, transparent), transparent 55%), radial-gradient(90% 70% at 90% 20%, color-mix(in oklch, var(--chart-2) 18%, transparent), transparent 50%)",
+          }}
+          aria-hidden="true"
+        />
+        <nav className="relative z-10 flex items-center justify-between px-6 py-5">
+          <span className="text-xl font-semibold tracking-tight">NDA</span>
+          <div className="flex items-center gap-4">
+            <a className="text-sm text-muted-foreground hover:text-foreground" href="#foundations">
+              Foundations
+            </a>
+            <a className="text-sm text-muted-foreground hover:text-foreground" href="#components">
+              Components
+            </a>
             <Button size="sm" variant="ghost" onClick={toggleTheme}>
               {theme === "light" ? "Dark" : "Light"}
             </Button>
           </div>
         </nav>
-        <div className="docs-hero__content">
-          <p className="docs-brand">NDA</p>
-          <h1>Design system for calm, decisive product UI.</h1>
-          <p className="docs-lede">
-            Tokens, primitives, and patterns that keep NDA interfaces consistent
-            from first sketch to production.
+        <div className="relative z-10 flex flex-1 flex-col justify-center px-6 pb-16 pt-8">
+          <p className="mb-4 text-6xl font-bold tracking-tight text-primary md:text-7xl">NDA</p>
+          <h1 className="max-w-[18ch] text-3xl font-semibold tracking-tight md:text-4xl">
+            Design system powered by shadcn preset b5J5QtDBQ.
+          </h1>
+          <p className="mt-4 max-w-[36ch] text-lg text-muted-foreground">
+            Nova + zinc + blue tokens, Lucide icons, and a full React component gallery in Storybook.
           </p>
-          <div className="docs-cta">
-            <Button onClick={() => document.getElementById("components")?.scrollIntoView({ behavior: "smooth" })}>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button
+              onClick={() =>
+                document.getElementById("components")?.scrollIntoView({ behavior: "smooth" })
+              }
+            >
               Explore components
             </Button>
             <Button
               variant="secondary"
-              onClick={() => document.getElementById("foundations")?.scrollIntoView({ behavior: "smooth" })}
+              onClick={() =>
+                document.getElementById("foundations")?.scrollIntoView({ behavior: "smooth" })
+              }
             >
               View foundations
             </Button>
@@ -49,91 +77,94 @@ export function App() {
         </div>
       </header>
 
-      <main>
-        <section id="foundations" className="docs-section">
-          <h2>Foundations</h2>
-          <p className="docs-section__lede">
-            Semantic color tokens resolve differently in light and dark modes.
+      <main className="mx-auto max-w-6xl px-6 py-16">
+        <section id="foundations" className="space-y-3">
+          <h2 className="text-3xl font-semibold tracking-tight">Foundations</h2>
+          <p className="max-w-md text-muted-foreground">
+            Semantic CSS variables from the shadcn preset resolve in light and dark modes.
           </p>
-          <div className="swatch-grid">
-            {colorSwatches.map(([label, path]) => (
-              <div key={path} className="swatch">
+          <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-6">
+            {colorSwatches.map(([label, token]) => (
+              <div key={token} className="space-y-3">
                 <div
-                  className="swatch__chip"
-                  style={{ background: palette[path] }}
+                  className="aspect-[1.2] rounded-md border shadow-sm"
+                  style={{ background: `var(${token})` }}
                 />
-                <div className="swatch__meta">
-                  <strong>{label}</strong>
-                  <code>{path}</code>
-                  <span>{palette[path]}</span>
+                <div className="space-y-0.5 text-xs">
+                  <strong className="text-sm">{label}</strong>
+                  <code className="block text-muted-foreground">{token}</code>
                 </div>
               </div>
             ))}
           </div>
         </section>
 
-        <section id="components" className="docs-section">
-          <h2>Components</h2>
-          <p className="docs-section__lede">
-            Start with these primitives — compose them into product flows.
+        <section id="components" className="mt-16 space-y-3">
+          <h2 className="text-3xl font-semibold tracking-tight">Components</h2>
+          <p className="max-w-md text-muted-foreground">
+            shadcn primitives from `@nda/react` — open Storybook for the full set.
           </p>
 
-          <div className="component-grid">
-            <Card
-              title="Buttons"
-              description="Primary actions, quiet alternatives, and destructive paths."
-              footer={
-                <>
-                  <Button size="sm">Primary</Button>
-                  <Button size="sm" variant="secondary">
-                    Secondary
-                  </Button>
-                  <Button size="sm" variant="ghost">
-                    Ghost
-                  </Button>
-                </>
-              }
-            >
-              <div className="inline-row">
-                <Badge tone="brand">Action</Badge>
-                <Badge tone="danger">Destructive</Badge>
-              </div>
+          <div className="mt-8 grid gap-4 md:grid-cols-3">
+            <Card>
+              <CardHeader>
+                <CardTitle>Buttons</CardTitle>
+                <CardDescription>Primary actions and quiet alternatives.</CardDescription>
+              </CardHeader>
+              <CardContent className="flex flex-wrap gap-2">
+                <Badge>Action</Badge>
+                <Badge variant="destructive">Destructive</Badge>
+              </CardContent>
+              <CardFooter className="gap-2">
+                <Button size="sm">Primary</Button>
+                <Button size="sm" variant="secondary">
+                  Secondary
+                </Button>
+                <Button size="sm" variant="ghost">
+                  Ghost
+                </Button>
+              </CardFooter>
             </Card>
 
-            <Card
-              title="Inputs"
-              description="Labeled fields with hint and error messaging built in."
-            >
-              <TextField
-                label="Workspace name"
-                placeholder="Acme Studio"
-                hint="Shown on shared links and invoices."
-              />
-              <TextField
-                label="Invite email"
-                type="email"
-                defaultValue="not-an-email"
-                error="Enter a valid email address."
-              />
+            <Card>
+              <CardHeader>
+                <CardTitle>Inputs</CardTitle>
+                <CardDescription>Labeled fields with the preset chrome.</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="grid gap-2">
+                  <Label htmlFor="workspace">Workspace name</Label>
+                  <Input id="workspace" placeholder="Acme Studio" />
+                </div>
+                <div className="grid gap-2">
+                  <Label htmlFor="email">Invite email</Label>
+                  <Input id="email" type="email" placeholder="you@example.com" />
+                </div>
+              </CardContent>
             </Card>
 
-            <Card
-              interactive
-              title="Interactive card"
-              description="Use when the whole surface is the control — not just a wrapper."
-              footer={<Button size="sm">Open pattern</Button>}
-            >
-              <div className="inline-row">
-                <Badge tone="success">Ready</Badge>
-                <Badge tone="info">v0.1</Badge>
-              </div>
+            <Card>
+              <CardHeader>
+                <CardTitle>Storybook</CardTitle>
+                <CardDescription>Browse every installed component locally.</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground">
+                  Run <code>npm run storybook</code> for interactive examples with light/dark toggle.
+                </p>
+              </CardContent>
+              <CardFooter>
+                <Button size="sm" variant="outline">
+                  npm run storybook
+                </Button>
+              </CardFooter>
             </Card>
           </div>
         </section>
       </main>
 
-      <footer className="docs-footer">
-        <p>NDA Design System · @nda/tokens · @nda/react</p>
+      <footer className="px-6 py-10 text-center text-sm text-muted-foreground">
+        NDA Design System · @nda/react · preset b5J5QtDBQ
       </footer>
     </div>
   );

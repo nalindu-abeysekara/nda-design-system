@@ -1,23 +1,23 @@
 # @nda/react
 
-React components for the NDA Design System.
+NDA Design System React components — shadcn/ui with preset `b5J5QtDBQ` (nova / zinc / blue / Lucide).
 
 ## Install
 
 ```bash
-npm install @nda/react @nda/tokens react react-dom
+npm install @nda/react react react-dom
 ```
 
 ## Usage
 
 ```tsx
-import { ThemeProvider, Button, TextField } from "@nda/react";
-import "@nda/react/styles.css"; // includes @nda/tokens
+import { ThemeProvider, Button, Input } from "@nda/react";
+import "@nda/react/styles.css";
 
 export function App() {
   return (
     <ThemeProvider>
-      <TextField label="Email" type="email" />
+      <Input placeholder="Email" />
       <Button>Continue</Button>
     </ThemeProvider>
   );
@@ -29,4 +29,15 @@ export function App() {
 ```bash
 npm run storybook -w @nda/react
 npm test -w @nda/react
+```
+
+Theme toggle in Storybook uses the shadcn `.dark` class.
+
+## Preset
+
+Initialized with:
+
+```bash
+npx shadcn@latest init --preset b5J5QtDBQ
+npx shadcn@latest add --all
 ```
