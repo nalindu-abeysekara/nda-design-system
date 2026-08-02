@@ -1,0 +1,94 @@
+{
+  "light": {
+    "color": {
+      "bg": {
+        "canvas": "{color.neutral.50}",
+        "surface": "{color.neutral.0}",
+        "subtle": "{color.neutral.100}",
+        "muted": "{color.neutral.200}",
+        "inverse": "{color.neutral.900}"
+      },
+      "fg": {
+        "default": "{color.neutral.900}",
+        "muted": "{color.neutral.600}",
+        "subtle": "{color.neutral.500}",
+        "inverse": "{color.neutral.50}",
+        "link": "{color.forest.600}"
+      },
+      "border": {
+        "default": "{color.neutral.200}",
+        "strong": "{color.neutral.400}",
+        "focus": "{color.forest.500}"
+      },
+      "action": {
+        "primary": "{color.forest.600}",
+        "primaryHover": "{color.forest.700}",
+        "primaryActive": "{color.forest.800}",
+        "primaryFg": "{color.neutral.0}",
+        "secondary": "{color.neutral.100}",
+        "secondaryHover": "{color.neutral.200}",
+        "secondaryFg": "{color.neutral.900}",
+        "danger": "{color.rose.500}",
+        "dangerHover": "{color.rose.600}",
+        "dangerFg": "{color.neutral.0}"
+      },
+      "status": {
+        "success": "{color.forest.500}",
+        "warning": "{color.amber.400}",
+        "danger": "{color.rose.500}",
+        "info": "{color.sky.500}"
+      },
+      "accent": {
+        "brand": "{color.forest.600}",
+        "warm": "{color.clay.500}",
+        "cool": "{color.sky.500}"
+      }
+    }
+  },
+  "dark": {
+    "color": {
+      "bg": {
+        "canvas": "{color.neutral.950}",
+        "surface": "{color.neutral.900}",
+        "subtle": "{color.neutral.800}",
+        "muted": "{color.neutral.700}",
+        "inverse": "{color.neutral.50}"
+      },
+      "fg": {
+        "default": "{color.neutral.50}",
+        "muted": "{color.neutral.300}",
+        "subtle": "{color.neutral.400}",
+        "inverse": "{color.neutral.900}",
+        "link": "{color.forest.300}"
+      },
+      "border": {
+        "default": "{color.neutral.700}",
+        "strong": "{color.neutral.500}",
+        "focus": "{color.forest.400}"
+      },
+      "action": {
+        "primary": "{color.forest.400}",
+        "primaryHover": "{color.forest.300}",
+        "primaryActive": "{color.forest.200}",
+        "primaryFg": "{color.neutral.950}",
+        "secondary": "{color.neutral.800}",
+        "secondaryHover": "{color.neutral.700}",
+        "secondaryFg": "{color.neutral.50}",
+        "danger": "{color.rose.400}",
+        "dangerHover": "{color.rose.300}",
+        "dangerFg": "{color.neutral.950}"
+      },
+      "status": {
+        "success": "{color.forest.400}",
+        "warning": "{color.amber.300}",
+        "danger": "{color.rose.400}",
+        "info": "{color.sky.400}"
+      },
+      "accent": {
+        "brand": "{color.forest.400}",
+        "warm": "{color.clay.400}",
+        "cool": "{color.sky.400}"
+      }
+    }
+  }
+}

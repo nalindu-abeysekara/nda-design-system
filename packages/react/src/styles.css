@@ -1,0 +1,13 @@
+.nda-root {
+  color: var(--nda-color-fg-default);
+  background: var(--nda-color-bg-canvas);
+  font-family: var(--nda-fontFamily-body);
+  font-size: var(--nda-fontSize-300);
+  line-height: var(--nda-lineHeight-normal);
+}
+
+.nda-root *,
+.nda-root *::before,
+.nda-root *::after {
+  box-sizing: border-box;
+}

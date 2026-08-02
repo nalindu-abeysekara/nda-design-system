@@ -1,0 +1,24 @@
+{
+  "name": "nda-design-system",
+  "version": "0.1.0",
+  "private": true,
+  "description": "NDA Design System — tokens, React components, and documentation",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w @nda/tokens && npm run build -w @nda/react && npm run build -w @nda/docs",
+    "dev": "npm run build -w @nda/tokens && npm run build -w @nda/react && npm run dev -w @nda/docs",
+    "lint": "npm run lint --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "tokens:build": "npm run build -w @nda/tokens",
+    "storybook": "npm run build -w @nda/tokens && npm run storybook -w @nda/react"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "author": "NDA"
+}

@@ -1,0 +1,26 @@
+{
+  "name": "@nda/tokens",
+  "version": "0.1.0",
+  "description": "NDA design tokens — CSS custom properties and JS exports",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./css": "./dist/tokens.css",
+    "./css/light": "./dist/themes/light.css",
+    "./css/dark": "./dist/themes/dark.css"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "node ./scripts/build.mjs",
+    "lint": "node -e \"process.exit(0)\""
+  },
+  "license": "MIT"
+}
