@@ -1,9 +1,15 @@
 import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
 import { resolve } from "node:path";
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), tailwindcss()],
+  resolve: {
+    alias: {
+      "@": resolve(__dirname, "./src"),
+    },
+  },
   build: {
     lib: {
       entry: resolve(__dirname, "src/index.ts"),
@@ -12,13 +18,13 @@ export default defineConfig({
     },
     rollupOptions: {
       external: (id) => {
-        if (id === "@nda/tokens/css") return false;
+        if (id.endsWith(".css")) return false;
         return (
           id === "react" ||
           id === "react/jsx-runtime" ||
           id === "react-dom" ||
-          id === "@nda/tokens" ||
-          id.startsWith("@nda/tokens/")
+          id === "react-dom/client" ||
+          (!id.startsWith(".") && !id.startsWith("/") && !id.startsWith("@/"))
         );
       },
       output: {

@@ -10,11 +10,11 @@
   ],
   "scripts": {
     "build": "npm run build -w @nda/tokens && npm run build -w @nda/react && npm run build -w @nda/docs",
-    "dev": "npm run build -w @nda/tokens && npm run build -w @nda/react && npm run dev -w @nda/docs",
+    "dev": "npm run build -w @nda/react && npm run dev -w @nda/docs",
     "lint": "npm run lint --workspaces --if-present",
     "test": "npm run test --workspaces --if-present",
     "tokens:build": "npm run build -w @nda/tokens",
-    "storybook": "npm run build -w @nda/tokens && npm run storybook -w @nda/react"
+    "storybook": "npm run storybook -w @nda/react"
   },
   "engines": {
     "node": ">=20"

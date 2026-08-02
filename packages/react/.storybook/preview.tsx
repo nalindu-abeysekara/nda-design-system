@@ -1,11 +1,12 @@
 import type { Preview } from "@storybook/react";
-import "@nda/tokens/css";
-import "../src/styles.css";
+import { TooltipProvider } from "../src/components/ui/tooltip";
+import "../src/styles/globals.css";
 
 const preview: Preview = {
   parameters: {
     controls: { matchers: { color: /(background|color)$/i, date: /Date$/i } },
     layout: "centered",
+    backgrounds: { disable: true },
   },
   globalTypes: {
     theme: {
@@ -23,8 +24,19 @@ const preview: Preview = {
     (Story, context) => {
       const theme = context.globals.theme ?? "light";
       return (
-        <div className="nda-root" data-theme={theme} style={{ padding: 24 }}>
-          <Story />
+        <div
+          className={theme === "dark" ? "dark" : undefined}
+          style={{
+            minHeight: "100%",
+            padding: 24,
+            background: "var(--background)",
+            color: "var(--foreground)",
+            fontFamily: "var(--font-sans)",
+          }}
+        >
+          <TooltipProvider>
+            <Story />
+          </TooltipProvider>
         </div>
       );
     },

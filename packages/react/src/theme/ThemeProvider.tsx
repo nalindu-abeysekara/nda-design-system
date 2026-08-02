@@ -23,6 +23,10 @@ export type ThemeProviderProps = {
   global?: boolean;
 };
 
+function applyDarkClass(target: HTMLElement, theme: ThemeMode) {
+  target.classList.toggle("dark", theme === "dark");
+}
+
 export function ThemeProvider({
   children,
   defaultTheme = "light",
@@ -32,7 +36,7 @@ export function ThemeProvider({
 
   useEffect(() => {
     if (!global) return;
-    document.documentElement.dataset.theme = theme;
+    applyDarkClass(document.documentElement, theme);
   }, [global, theme]);
 
   const value: ThemeContextValue = {
@@ -49,9 +53,7 @@ export function ThemeProvider({
 
   return (
     <ThemeContext.Provider value={value}>
-      <div className="nda-root" data-theme={theme}>
-        {children}
-      </div>
+      <div className={theme === "dark" ? "dark" : undefined}>{children}</div>
     </ThemeContext.Provider>
   );
 }
